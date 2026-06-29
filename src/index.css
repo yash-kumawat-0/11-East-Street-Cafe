@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+/* ============================================
+   11 East Street Cafe — Design System
+   Vintage London Cafe Aesthetic
+   ============================================ */
+
+@theme {
+  /* Primary Palette — London Heritage */
+  --color-london-red: #B22234;
+  --color-london-red-dark: #8B1A28;
+  --color-london-red-light: #D4394D;
+  
+  /* Cream & Warm Tones */
+  --color-cream: #FDF6EC;
+  --color-cream-dark: #F5E6CE;
+  --color-cream-light: #FFFAF3;
+  --color-parchment: #F0E4D0;
+  
+  /* Brass & Gold Accents */
+  --color-brass: #C5993A;
+  --color-brass-light: #D4AA50;
+  --color-brass-dark: #A67C2E;
+  --color-gold: #E8C862;
+  
+  /* Dark Tones */
+  --color-espresso: #1C1410;
+  --color-charcoal: #2D2926;
+  --color-mahogany: #3E2723;
+  --color-slate: #4A4543;
+  
+  /* Accents */
+  --color-sage: #7D8B6A;
+  --color-ivory: #FFFFF0;
+  
+  /* Typography */
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-body: 'Outfit', system-ui, sans-serif;
+  --font-accent: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* ============================================
+   Base Styles
+   ============================================ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================
+   Custom Utilities
+   ============================================ */
+
+/* Decorative divider */
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ornament-divider::before,
+.ornament-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-brass), transparent);
+}
+
+/* Vintage border frame */
+.vintage-frame {
+  border: 2px solid var(--color-brass);
+  padding: 2px;
+  position: relative;
+}
+
+.vintage-frame::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--color-brass-light);
+  pointer-events: none;
+}
+
+/* Text shadow for readability on images */
+.text-shadow-dark {
+  text-shadow: 0 2px 12px rgba(0,0,0,0.7), 0 1px 4px rgba(0,0,0,0.5);
+}
+
+/* Gradient overlays */
+.hero-gradient {
+  background: linear-gradient(
+    to bottom,
+    rgba(28, 20, 16, 0.55) 0%,
+    rgba(28, 20, 16, 0.3) 40%,
+    rgba(28, 20, 16, 0.5) 70%,
+    rgba(28, 20, 16, 0.85) 100%
+  );
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cream-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-brass);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brass-dark);
+}
+
+/* Selection color */
+::selection {
+  background-color: var(--color-london-red);
+  color: var(--color-cream);
+}
+
+/* Smooth image loading */
+img {
+  transition: opacity 0.3s ease;
+}
+
+/* Animation keyframes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+.animate-slide-down {
+  animation: slideDown 0.4s ease-out forwards;
+}
+
+/* Stagger children */
+.stagger-children > *:nth-child(1) { animation-delay: 0.1s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.2s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.3s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.4s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.5s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.6s; }
